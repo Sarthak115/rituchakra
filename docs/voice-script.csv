@@ -1,0 +1,115 @@
+batch,speaker,cue,chars,text,file,stories,line_ids,recorded
+1,dadi,worried,59,"Dear, you shouldn’t go into the kitchen during your period.",dadi-cae805a4,ghar-dadi-rasoi,belief,no
+1,dadi,thoughtful,78,That’s how it was in our time. We stayed away from the kitchen during periods.,dadi-a507f88c,ghar-dadi-rasoi,tradition,no
+1,dadi,thoughtful,61,"That’s a good question, dear. I never asked about the reason.",dadi-5ddae527,ghar-dadi-rasoi,why-response,no
+1,dadi,happy,20,"Yes, let’s find out.",dadi-86da2aae,ghar-dadi-rasoi,lets-check,no
+1,dadi,surprised,70,Really? I was taught something different. Will you help me understand?,dadi-dc752448,ghar-dadi-rasoi,fact-response,no
+1,dadi,thoughtful,53,"My mother did. She had heard it from her mother, too.",dadi-0fc0f2e7,ghar-dadi-rasoi,source-response,no
+1,dadi,surprised,44,"So, was I taught something that wasn’t true?",dadi-92c023b8,ghar-dadi-rasoi,dadi-reconsiders,no
+1,dadi,reassuring,76,"In our time, nobody explained this to us. You children should understand it.",dadi-92a0db9d,ghar-dadi-rasoi,dadi-payoff,no
+1,dadi,relieved,27,"Alright… tell me more, too.",dadi-92706328,ghar-dadi-rasoi,dadi-welcomes,no
+1,dadi,happy,69,"Come, dear, let’s sit together. Today we’ll both learn something new.",dadi-2352cf87,ghar-dadi-rasoi,kitchen-together,no
+1,dadi,worried,70,"Aarav, dear, tell Aara not to come into the kitchen during her period.",dadi-ce8c3444,ghar-dadi-rasoi,belief,no
+1,dadi,happy,62,"Aara, dear, come in. Today the three of us will cook together.",dadi-abc31570,ghar-dadi-rasoi,kitchen-together,no
+2,aara,thoughtful,28,"Dadi, why do you think that?",aara-770027bb,ghar-dadi-rasoi,question,no
+2,aara,curious,38,"Then shall we find out together, Dadi?",aara-002fc0f8,ghar-dadi-rasoi,find-out,no
+2,aara,reassuring,59,"Of course, Dadi. Let’s look at what science says, together.",aara-505d39d0,ghar-dadi-rasoi,fact-explain,no
+2,aara,thoughtful,24,"Dadi, who told you this?",aara-0b9f6cce,ghar-dadi-rasoi,source-question,no
+2,aara,relieved,64,"Maybe, Dadi. But now we can find the right information together.",aara-1b61c62a,ghar-dadi-rasoi,learn-together,no
+2,aara,happy,42,"Really, Dadi? Thank you for asking, Aarav.",aara-62c86b75,ghar-dadi-rasoi,aara-joins,no
+2,aara,worried,30,Oh no… I think I have a stain.,aara-bc6cf473,vidyalaya-the-stain,stain-noticed,no
+2,aara,unsure,61,What if someone notices? I feel embarrassed. I need a moment.,aara-68695bee,vidyalaya-the-stain,stain-worry,no
+2,aara,worried,69,"Aarav, could you help me find a teacher? Please keep this between us.",aara-c9c90569,vidyalaya-the-stain,ask-friend-line,no
+2,aara,worried,79,I will step outside for a moment. But I still need somewhere private to change.,aara-abf72006,vidyalaya-the-stain,quiet-thought,no
+2,aara,relieved,48,"Yes, please. I do not have to manage this alone.",aara-bc2915ea,vidyalaya-the-stain,quiet-accept,no
+2,aara,thoughtful,66,I will ask my teacher privately for a pad and somewhere to change.,aara-205845cf,vidyalaya-the-stain,teacher-request,no
+2,aara,relieved,72,She listened quietly and helped me find what I needed. I feel safer now.,aara-6b94f134,vidyalaya-the-stain,teacher-response,no
+2,aara,relieved,79,"A stain can happen. I felt embarrassed, but asking for help made things easier.",aara-f15667d5,vidyalaya-the-stain,supported,no
+3,aara,worried,62,Please do not joke about it. I am already feeling embarrassed.,aara-8277285c,vidyalaya-the-stain,joke-hurts,no
+3,aara,relieved,46,"Yes, quietly, please. Thank you for listening.",aara-cac82f52,vidyalaya-the-stain,repair-accepted,no
+3,aara,worried,47,I wish someone would check whether I need help.,aara-28901943,vidyalaya-the-stain,ignored,no
+3,aara,relieved,52,Please find a teacher. Thank you for asking quietly.,aara-c4ead5d5,vidyalaya-the-stain,help-response,no
+3,aara,relieved,68,I have what I need now. Thank you for giving me privacy and support.,aara-6261176f,vidyalaya-the-stain,stain-ending-aara,no
+3,aara,reassuring,56,Thank you for asking quietly. Give me a moment to think.,aara-006d42a4,vidyalaya-the-stain,help-moment,no
+3,aara,happy,52,The school trip is tomorrow. We will be out all day!,aara-49dd75e1,bazaar-choose-what-fits,trip,no
+3,aara,thoughtful,83,What if my period starts? Dadi suggested we talk through my options before packing.,aara-15b6cc91,bazaar-choose-what-fits,period,no
+3,aara,thoughtful,87,Let’s explore an option for the trip. I want to understand what using it would involve.,aara-a8bcb243,bazaar-choose-what-fits,explore,no
+3,aara,thoughtful,75,A disposable pad could be practical if I already feel comfortable using it.,aara-8affadd9,bazaar-choose-what-fits,pad-fit,no
+3,aara,relieved,77,"Convenient for some situations, but it does not have to be everyone’s choice.",aara-b3e76fd0,bazaar-choose-what-fits,pad-thought,no
+3,aara,thoughtful,84,"A reusable pad could suit me if I prefer it and can wash, dry and store it properly.",aara-6ada3738,bazaar-choose-what-fits,reuse-fit,no
+3,aara,relieved,89,"I should think about the trip facilities and the care instructions, not just the product.",aara-20d696f2,bazaar-choose-what-fits,reuse-thought,no
+3,aara,thoughtful,117,"A menstrual cup can be reused for years. It takes learning, boiling it after each period, and comfort with insertion.",aara-7ddb070b,bazaar-choose-what-fits,cup-fit,no
+4,aara,relieved,79,Yes. I can take my time learning about it. I do not have to try it on the trip.,aara-4e4e444e,bazaar-choose-what-fits,cup-thought,no
+4,aara,thoughtful,113,"Period underwear is made of absorbent fabric. It can suit some people, but comfort, availability and cost matter.",aara-f6257656,bazaar-choose-what-fits,underwear-fit,no
+4,aara,relieved,75,So I should think about my routine and what I can manage during the outing.,aara-7fabb861,bazaar-choose-what-fits,underwear-thought,no
+4,aara,relieved,63,I can listen without feeling pressured to make the same choice.,aara-d4c72147,bazaar-choose-what-fits,popular-response,no
+4,aara,relieved,59,Thanks. It is easier to talk when my choices are respected.,aara-f58c93a2,bazaar-choose-what-fits,fit-response,no
+4,aara,thoughtful,71,Maybe not. Different situations and preferences need different options.,aara-d1a78f6e,bazaar-choose-what-fits,universal-response,no
+4,aara,happy,87,"Exactly. I will pack something familiar and practical for me, with the supplies I need.",aara-864e7a0c,bazaar-choose-what-fits,fit-ending,no
+4,aara,worried,88,"I mentioned needing a pad. A classmate said, ‘Why so serious? Is it a period emergency?’",aara-e0472a47,sakhi-sabha-the-joke,group-joke,no
+4,aara,worried,83,Some friends laughed. I wish I could ask for what I need without becoming the joke.,aara-887888ab,sakhi-sabha-the-joke,group-feeling,no
+4,aara,worried,68,"When you laughed too, the others kept going. I felt even more alone.",aara-de7565d2,sakhi-sabha-the-joke,laugh-cost,no
+4,aara,relieved,72,They have stopped now. Thank you for noticing and changing what you did.,aara-34c83a93,sakhi-sabha-the-joke,laugh-listen,no
+4,aara,worried,88,"I know you did not join in, but I was hoping someone would help change the conversation.",aara-a0d551e5,sakhi-sabha-the-joke,silence-cost,no
+4,aara,relieved,74,They have moved on to talking about the game. I feel less singled out now.,aara-87ff6db6,sakhi-sabha-the-joke,respect-result,no
+4,aara,relieved,50,Thanks for helping stop it. I was feeling awkward.,aara-dae81544,sakhi-sabha-the-joke,thanks,no
+5,aara,worried,85,That is harder than it sounds. I would rather you listened than told me to ignore it.,aara-e0f49a2b,sakhi-sabha-the-joke,dismiss-feeling,no
+5,aara,relieved,79,Thank you. I would like a little space now. I will tell you if I need anything.,aara-003768c7,sakhi-sabha-the-joke,support-agency,no
+5,aara,worried,80,That makes me feel like my feelings are the problem. I just wanted some respect.,aara-f20bbd57,sakhi-sabha-the-joke,sensitive-feeling,no
+5,aara,relieved,65,I just needed someone to help without making things more awkward.,aara-b77ca4e9,sakhi-sabha-the-joke,aara-ending,no
+5,aara,worried,76,"Oh no. I think my period has started, and we’re still an hour from the city.",aara-5df076fa,nagar-the-long-journey,bus-start,no
+5,aara,embarrassed,55,I didn’t pack anything. What if it leaks onto the seat?,aara-5909c816,nagar-the-long-journey,bus-worry,no
+5,aara,reassuring,79,"Ma’am said we’ll stop at the next roadside stop, and nobody else needs to know.",aara-9a281408,nagar-the-long-journey,teacher-plan,no
+5,aara,happy,31,That was easier than I thought.,aara-87649ce7,nagar-the-long-journey,teacher-relief,no
+5,aara,thoughtful,75,"Meera gave me one pad from her bag. But it’s a long day, so I’ll need more.",aara-849f06a6,nagar-the-long-journey,friend-pad,no
+5,aara,reassuring,43,I’m glad I asked instead of worrying alone.,aara-bf6a0a9c,nagar-the-long-journey,friend-relief,no
+5,aara,worried,57,"I kept quiet, but I couldn’t stop worrying the whole way.",aara-33cef5b6,nagar-the-long-journey,quiet-worry,no
+5,aara,reassuring,53,At the next stop I told Ma’am. She helped right away.,aara-892fe9ef,nagar-the-long-journey,quiet-help,no
+5,aara,reassuring,99,The bus stopped near a chemist. Ma’am asked Aarav to buy a packet of pads while I use the restroom.,aara-275b3b2b,nagar-the-long-journey,roadside-chemist,no
+5,aara,happy,67,"Thank you, Aarav. Next time I’ll keep a small period kit in my bag.",aara-2ab05238,nagar-the-long-journey,journey-aara,no
+6,aarav,thoughtful,26,"Dadi, why do you say that?",aarav-11bdc70c,ghar-dadi-rasoi,question,no
+6,aarav,curious,38,"Then shall we find out together, Dadi?",aarav-002fc0f8,ghar-dadi-rasoi,find-out,no
+6,aarav,reassuring,59,"Of course, Dadi. Let’s look at what science says, together.",aarav-505d39d0,ghar-dadi-rasoi,fact-explain,no
+6,aarav,thoughtful,24,"Dadi, who told you this?",aarav-0b9f6cce,ghar-dadi-rasoi,source-question,no
+6,aarav,relieved,64,"Maybe, Dadi. But now we can find the right information together.",aarav-1b61c62a,ghar-dadi-rasoi,learn-together,no
+6,aarav,reassuring,78,The right information is for everyone. Asking questions helps all of us learn.,aarav-1301cfb4,ghar-dadi-rasoi,aarav-ally,no
+6,aarav,relieved,60,Of course. We can go quietly. You can tell me what you need.,aarav-af447399,vidyalaya-the-stain,friend-response,no
+6,aarav,thoughtful,71,Would you like me to find a teacher? It is okay if you need some space.,aarav-c37c63e9,vidyalaya-the-stain,quiet-support,no
+6,aarav,thoughtful,74,"Aara looks worried. I noticed the stain, but I do not know what she needs.",aarav-186ad69d,vidyalaya-the-stain,aarav-notices,no
+6,aarav,thoughtful,63,What I do next could make this moment easier—or harder—for her.,aarav-bee55871,vidyalaya-the-stain,aarav-choice,no
+6,aarav,worried,64,I am sorry. That was unkind. Would you like me to get a teacher?,aarav-374c4618,vidyalaya-the-stain,joke-repair,no
+6,aarav,thoughtful,70,I can respect her privacy and still ask quietly if she needs anything.,aarav-5675c3c6,vidyalaya-the-stain,ignore-reconsider,no
+6,aarav,relieved,44,"Would you like some help, or a little space?",aarav-8b75abbe,vidyalaya-the-stain,ignore-offer,no
+6,aarav,thoughtful,64,"Aara, would you like me to find a teacher or wait here with you?",aarav-cf1ae976,vidyalaya-the-stain,help-offer,no
+7,aarav,relieved,51,Of course. I will let you decide what happens next.,aarav-555aafe6,vidyalaya-the-stain,help-respect,no
+7,aarav,happy,61,We all deserve kindness. Let’s head back when you feel ready.,aarav-f84111c3,vidyalaya-the-stain,stain-ending-aarav,no
+7,aarav,thoughtful,64,You have your water bottle and lunch. What else is on your mind?,aarav-22c3d89d,bazaar-choose-what-fits,bag,no
+7,aarav,unsure,83,"There are pads, reusable pads, cups and period underwear. Is one best for everyone?",aarav-3889fac5,bazaar-choose-what-fits,best,no
+7,aarav,thoughtful,104,We can check the cost and pack enough. You will still need somewhere to change and dispose of used pads.,aarav-c3c29780,bazaar-choose-what-fits,pad-plan,no
+7,aarav,thoughtful,106,"On a full-day trip, you would need clean spares and a separate bag for used pads until they can be washed.",aarav-ea026bcb,bazaar-choose-what-fits,reuse-plan,no
+7,aarav,thoughtful,79,You do not need to try something unfamiliar just because someone recommends it.,aarav-f9606fe4,bazaar-choose-what-fits,cup-plan,no
+7,aarav,thoughtful,110,"You would also need a plan for changing, carrying used underwear and washing it according to its instructions.",aarav-43fe650a,bazaar-choose-what-fits,underwear-plan,no
+7,aarav,thoughtful,37,"So, how will you decide what to take?",aarav-d6af66ad,bazaar-choose-what-fits,which,no
+7,aarav,thoughtful,96,"Friends can share their experiences, but their routines and comfort may be different from yours.",aarav-9c9fad14,bazaar-choose-what-fits,popular-question,no
+7,aarav,happy,88,"That makes sense. I can help with the packing list, and you can decide what feels right.",aarav-b94051ae,bazaar-choose-what-fits,fit-support,no
+7,aarav,unsure,107,Would the same option fit someone at home and someone travelling without easy access to washing facilities?,aarav-d0891c56,bazaar-choose-what-fits,universal-question,no
+7,aarav,thoughtful,64,So the “best product” does not have to be the same for everyone?,aarav-81356976,bazaar-choose-what-fits,best-ending,no
+8,aarav,happy,74,"An informed choice, not a trend. Now we can get back to planning the trip!",aarav-adef43d2,bazaar-choose-what-fits,information-ending,no
+8,aarav,worried,71,"I was about to laugh, but Aara has gone quiet. She looks uncomfortable.",aarav-5735064c,sakhi-sabha-the-joke,ally-notices,no
+8,aarav,thoughtful,40,I can choose how I respond to the group.,aarav-d00ee792,sakhi-sabha-the-joke,ally-decision,no
+8,aarav,worried,81,"I am sorry I joined in. Friends, let’s stop. We are making someone uncomfortable.",aarav-61965b9a,sakhi-sabha-the-joke,laugh-repair,no
+8,aarav,thoughtful,86,"I can still help. Let’s leave the jokes, everyone. We have other things to talk about.",aarav-0159077a,sakhi-sabha-the-joke,silence-repair,no
+8,aarav,thoughtful,65,"Come on, periods are normal. Let’s not make anyone uncomfortable.",aarav-66689476,sakhi-sabha-the-joke,respect-response,no
+8,aarav,thoughtful,58,You are right. I am here if you want to talk or need help.,aarav-080d3db6,sakhi-sabha-the-joke,dismiss-repair,no
+8,aarav,happy,29,Of course. You get to decide.,aarav-66b431d1,sakhi-sabha-the-joke,support-listen,no
+8,aarav,worried,72,I am sorry. You do not have to explain away your feelings. I can listen.,aarav-35bc13da,sakhi-sabha-the-joke,sensitive-repair,no
+8,aarav,happy,62,Making a joke is easy. Supporting a friend should be easy too.,aarav-2e7a402e,sakhi-sabha-the-joke,ally-ending,no
+8,aarav,thoughtful,87,Ma’am gave me money for pads. A few boys from our class are watching me at the counter.,aarav-7521cf5b,nagar-the-long-journey,chemist-watch,no
+8,aarav,curious,88,"The shopkeeper is wrapping the packet in newspaper and a black bag, as if it’s a secret.",aarav-0c66436f,nagar-the-long-journey,chemist-bag,no
+8,aarav,embarrassed,45,"I rushed back, feeling awkward for no reason.",aarav-a51942f7,nagar-the-long-journey,bag-rush,no
+8,aarav,reassuring,60,Next time I’ll just carry it like anything else from a shop.,aarav-8f97b0f2,nagar-the-long-journey,bag-next,no
+9,aarav,reassuring,80,"One of the boys asked what I bought. I said, ‘Pads, for someone who needs them.’",aarav-784c9b2b,nagar-the-long-journey,normal-ask,no
+9,aarav,happy,44,He just nodded. It wasn’t a big deal at all.,aarav-a7053530,nagar-the-long-journey,normal-nod,no
+9,aarav,happy,67,"I joked about it, and the boys laughed all the way back to the bus.",aarav-f9bcd1fc,nagar-the-long-journey,laugh-joke,no
+9,aarav,worried,49,Then I saw Aara’s face. I stopped and said sorry.,aarav-31c102ff,nagar-the-long-journey,laugh-sorry,no
+9,aarav,reassuring,69,And I’ll remember that buying pads is just like buying anything else.,aarav-2b7fedec,nagar-the-long-journey,journey-aarav,no
