@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useMemo, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { BookOpen, Flower2, Minus, Plus, Presentation, RotateCcw, Sun, ArrowRight } from 'lucide-react';
+import { BookOpen, Flower2, Minus, Plus, Presentation, RotateCcw, Sun, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { dadiKiRasoi as defaultStory } from '@/data/stories/dadiKiRasoi';
 import { useLanguage } from '@/lib/useLanguage';
@@ -36,7 +36,7 @@ export function StoryScene({ storyData = defaultStory }: { storyData?: Story }) 
 
 function StoryStage({ storyData }: { storyData: Story }) {
   const { language, t, copy: en } = useLanguage();
-  const { companion: chosen, classroom = false } = useProgress().progress;
+  const { companion: chosen, classroom = false, muted = false } = useProgress().progress;
   // Class vote tallies for the current decision. Counts only; nothing is stored.
   const [votes, setVotes] = useState<Record<string, number>>({});
   const story = useMemo(() => localizeStory(storyForCompanion(storyData, chosen), language), [storyData, chosen, language]);
@@ -46,7 +46,7 @@ function StoryStage({ storyData }: { storyData: Story }) {
   const [introPending, setIntroPending] = useState(true);
   const [consequence, setConsequence] = useState<Choice | null>(null);
   const player = useStoryPlayer(story, { hold: introPending || !!consequence });
-  const { companion, sceneId, index, mode, scene, dialogue, pendingChoice, transitioning, revealing, count, advance, restart, choose, ready } = player;
+  const { companion, sceneId, index, mode, scene, dialogue, pendingChoice, transitioning, speaking, count, advance, restart, choose, ready } = player;
   const speaker = dialogue.speaker === 'companion' ? companion : dialogue.speaker;
   const left = peers ? 'aarav' : 'dadi', right = peers ? 'aara' : companion;
   const guest = scene.guest;
@@ -81,16 +81,16 @@ function StoryStage({ storyData }: { storyData: Story }) {
   const step = scene.progress ?? (mode === 'choices' ? 1 : index === 0 ? 0 : 1);
   const context = story.context ? t(story.context) : school ? t('Between classes · School corridor') : en.context;
   return <main className={`story-app ${classroom ? 'classroom-mode' : ''}`}>
-    <header className="site-header"><a className="brand" href="/" aria-label={t('Return to story worlds')} title={t('Return to story worlds')}><Flower2 strokeWidth={1.5}/><span>{en.brand}</span></a><span className="header-tagline">{en.tagline}</span><div className="story-header-actions"><button className="restart-button classroom-toggle" aria-pressed={classroom} title={t('Classroom view')} onClick={() => updateProgress(current => ({ ...current, classroom: !current.classroom }))}><Presentation size={16}/><span>{t('Classroom view')}</span></button><LanguageSelector/><button className="restart-button" aria-label={en.restart} disabled={!ready} onClick={() => restartStory()}><RotateCcw size={16}/><span>{en.restart}</span></button></div></header>
+    <header className="site-header"><a className="brand" href="/" aria-label={t('Return to story worlds')} title={t('Return to story worlds')}><Flower2 strokeWidth={1.5}/><span>{en.brand}</span></a><span className="header-tagline">{en.tagline}</span><div className="story-header-actions"><button className="restart-button classroom-toggle" aria-pressed={classroom} title={t('Classroom view')} onClick={() => updateProgress(current => ({ ...current, classroom: !current.classroom }))}><Presentation size={16}/><span>{t('Classroom view')}</span></button><button type="button" className="sound-toggle" aria-pressed={!muted} onClick={() => updateProgress(current => ({ ...current, muted: !current.muted }))} aria-label={t(muted ? 'Sound off' : 'Sound on')} title={t(muted ? 'Sound off' : 'Sound on')}>{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>}</button><LanguageSelector/><button className="restart-button" aria-label={en.restart} disabled={!ready} onClick={() => restartStory()}><RotateCcw size={16}/><span>{en.restart}</span></button></div></header>
     <div className="story-shell">
       <div className="story-heading"><div><div className="eyebrow"><span><BookOpen size={14}/>{story.world}</span><span className="chapter">{story.chapter ? t(story.chapter) : school ? t('CHAPTER 02') : en.chapter}</span></div><h1>{story.title}<span className="title-flourish" aria-hidden="true">✳</span></h1><p>{story.subtitle ? t(story.subtitle) : school ? t('One moment. Two points of view.') : en.subtitle}</p></div>
         {!peers && <fieldset className="companion-picker"><legend>{en.companion}</legend><RadioGroup disabled={!ready} value={companion} onValueChange={value => restartStory(value as Companion)} aria-label={en.companion} orientation="horizontal">{(['aara', 'aarav'] as Companion[]).map(c => <label key={c} className={companion === c ? 'companion-option active' : 'companion-option'}><RadioGroupItem value={c} aria-label={en[c]} /><span className={`companion-seed ${c}`}/>{en[c]}</label>)}</RadioGroup></fieldset>}
       </div>
       <div className="story-book">
         <div className={`scene-stage ${peers ? 'school-stage' : ''} ${bazaar ? 'bazaar-stage' : ''} ${transitioning ? 'is-transitioning' : ''} ${mode === 'perspective' ? 'perspective-stage' : ''} ${guest ? 'has-guest' : ''}`} data-view={scene.view}>{bazaar ? <picture><source srcSet="/bazaar-background.webp" type="image/webp"/><img className="kitchen-background bazaar-background" src="/bazaar-background.jpg" alt="" aria-hidden="true"/></picture> : story.setting === 'community' ? <ParkBackground/> : story.setting === 'city' ? <NagarBackground/> : school ? <SchoolBackground/> : <KitchenBackground/>}<div className="scene-caption"><Sun size={15}/>{context}</div><div className="scene-corner" aria-hidden="true">{peers ? t(scene.view === 'aarav' ? 'Aarav’s view' : 'Aara’s view') : `01 / ${story.world}`}</div>
-          <CharacterPosition position="left" character={left} expression={leftExpression} animation={revealing && talking && speaker === left ? 'talking' : transitioning ? 'react' : 'idle'} active={talking && speaker === left} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>
-          <CharacterPosition position="right" character={right} expression={rightExpression} animation={revealing && talking && speaker === right ? 'talking' : transitioning ? 'react' : 'idle'} active={talking && speaker === right} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>
-          {guest && <CharacterPosition position="guest" character={guest} expression={guestExpression} animation={revealing && talking && speaker === guest ? 'talking' : 'idle'} active={talking && speaker === guest} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>}
+          <CharacterPosition position="left" character={left} expression={leftExpression} animation={speaking && talking && speaker === left ? 'talking' : transitioning ? 'react' : 'idle'} active={talking && speaker === left} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>
+          <CharacterPosition position="right" character={right} expression={rightExpression} animation={speaking && talking && speaker === right ? 'talking' : transitioning ? 'react' : 'idle'} active={talking && speaker === right} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>
+          {guest && <CharacterPosition position="guest" character={guest} expression={guestExpression} animation={speaking && talking && speaker === guest ? 'talking' : 'idle'} active={talking && speaker === guest} dialogueActive={talking} reactKey={`${sceneId}-${index}`}/>}
           <span className="scene-note">{t('A story unfolds in the everyday.')}</span>
           <AnimatePresence>{showIntro && <SceneIntro key="intro" world={story.world} title={story.title} place={context} onDone={() => setIntroPending(false)}/>}</AnimatePresence>
         </div>
