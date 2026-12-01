@@ -46,6 +46,8 @@ export function IslandMap() {
   const done = (i: number) => !!islands[i].storyId && !!progress.stories[islands[i].storyId!]?.completed;
   const home = Math.max(0, islands.findIndex((island, i) => island.path && !done(i)));
   const at = travel?.to ?? (ready ? home : 0);
+  // Until any story is started, the first island glows with a "Start here" tag.
+  const fresh = ready && !travel && Object.keys(progress.stories).length === 0;
   const [bx, by] = dock(islands[at][layout], narrow);
   const fromX = travel ? islands[travel.from][layout][0] : bx;
   const facing = travel && islands[travel.to][layout][0] < fromX ? -1 : 1;
@@ -93,13 +95,15 @@ export function IslandMap() {
         const [x, y] = island[layout];
         const complete = done(i);
         const label = `${t(island.name)} · ${t(island.theme)} · ${island.path ? t(complete ? 'Story complete' : 'Available') : t('Coming soon')}`;
+        const start = fresh && i === home;
         const content = <>
+          {start && <span className="island-start" aria-hidden="true">{t('Start here')}</span>}
           <m.span className="island-float" animate={nudge === i ? { x: [0, -6, 6, -4, 0] } : reduce ? undefined : { y: [0, -4, 0] }} transition={nudge === i ? { duration: 0.45 } : { duration: 4 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}>
             <IslandArt kind={island.kind} done={complete} locked={!island.path}/>
           </m.span>
           <span className={`island-label ${complete ? 'is-done' : ''} ${island.path ? '' : 'is-locked'}`}><span className="island-number">{i + 1}</span><strong>{t(island.name)}</strong><small>{t(island.theme)}</small>{complete && <span className="island-badge"><Check size={12}/></span>}{!island.path && <span className="island-soon"><LockKeyhole size={11}/>{t('Coming soon')}</span>}</span>
         </>;
-        return <li key={island.name} className={`island island-${island.kind}`} style={{ left: `${x}%`, top: `${y}%` }}>
+        return <li key={island.name} className={`island island-${island.kind} ${start ? 'is-start' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}>
           {island.path ? <a href={island.path} aria-label={label} onClick={event => { event.preventDefault(); sail(i); }}>{content}</a> : <button type="button" aria-label={label} onClick={() => sail(i)}>{content}</button>}
         </li>;
       })}
