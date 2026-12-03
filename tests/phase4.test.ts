@@ -2,36 +2,39 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { theStain } from '../data/stories/theStain';
 import { dadiKiRasoi } from '../data/stories/dadiKiRasoi';
-import { initialStoryState, advanceStory, selectChoice, restoreStoryState } from '../lib/story/engine';
+import { initialStoryState, advanceStory, selectChoice, restoreStoryState, storyForCompanion } from '../lib/story/engine';
 import { emptyProgress, parseProgress, recordTransition } from '../lib/story/progress';
 import { localizeStory, translations, type Language } from '../data/translations';
 
-for (const first of ['ask-friend', 'leave-quietly', 'ask-teacher']) for (const second of ['make-joke', 'ignore', 'offer-help']) {
-  test(`The Stain: ${first} / ${second}, perspective and all language switches preserve progress`, () => {
-    let saved = emptyProgress(); saved.companion = 'aarav';
-    let state = initialStoryState(theStain);
+for (const [companion, picks] of [['aara', ['ask-friend', 'leave-quietly', 'ask-teacher']], ['aarav', ['make-joke', 'ignore', 'offer-help']]] as const) for (const pick of picks) {
+  test(`The Stain as ${companion}: ${pick}, no perspective switch, and all language switches preserve progress`, () => {
+    const story = storyForCompanion(theStain, companion);
+    let saved = emptyProgress(); saved.companion = companion;
+    let state = initialStoryState(story);
     const visited: string[] = [];
     for (let i = 0; i < 60 && state.mode !== 'end'; i++) {
       visited.push(state.sceneId);
+      assert.notEqual(state.mode, 'perspective');
       for (const language of ['en', 'hi', 'or'] as Language[]) {
         const before = structuredClone(saved);
         saved = parseProgress(JSON.stringify({ ...saved, language }));
         assert.deepEqual(saved.skills, before.skills);
         assert.deepEqual(saved.stories, before.stories);
-        assert.equal(saved.companion, 'aarav');
-        if (saved.stories[theStain.id]?.checkpoint) assert.deepEqual(restoreStoryState(localizeStory(theStain, language), saved.stories[theStain.id].checkpoint), state);
+        assert.equal(saved.companion, companion);
+        if (saved.stories[theStain.id]?.checkpoint) assert.deepEqual(restoreStoryState(localizeStory(story, language), saved.stories[theStain.id].checkpoint), state);
       }
-      const next = state.mode === 'choices' ? selectChoice(theStain, state, state.sceneId === 'opening' ? first : second) : advanceStory(theStain, state);
-      saved = recordTransition(saved, theStain, state, next).progress;
+      const next = state.mode === 'choices' ? selectChoice(story, state, pick) : advanceStory(story, state);
+      saved = recordTransition(saved, story, state, next).progress;
       state = next;
     }
     assert.equal(state.mode, 'end');
-    assert.ok(visited.indexOf('switch') < visited.indexOf('aarav-opening'));
-    assert.ok(visited.includes('science') && visited.includes('resolution'));
+    // The whole story stays with the chosen character.
+    assert.ok(visited.every(id => story.scenes[id].view === companion), visited.join(' > '));
+    assert.ok(visited.includes('reflection') && visited.includes('science') && visited.includes('resolution'));
     assert.equal(saved.stories[theStain.id].completed, true);
-    const impacts = Object.values(theStain.scenes).flatMap(scene => scene.choices ?? []).filter(choice => [first, second].includes(choice.id));
-    for (const skill of ['gyaan', 'samvaad', 'saath', 'badlav'] as const) assert.equal(saved.skills[skill], impacts.reduce((sum, c) => sum + (c.skillImpact[skill] ?? 0), theStain.completionImpact?.[skill] ?? 0));
-    assert.deepEqual(recordTransition(saved, theStain, state, state).progress.skills, saved.skills);
+    const impact = Object.values(story.scenes).flatMap(scene => scene.choices ?? []).find(choice => choice.id === pick)!;
+    for (const skill of ['gyaan', 'samvaad', 'saath', 'badlav'] as const) assert.equal(saved.skills[skill], (impact.skillImpact[skill] ?? 0) + (theStain.completionImpact?.[skill] ?? 0));
+    assert.deepEqual(recordTransition(saved, story, state, state).progress.skills, saved.skills);
   });
 }
 

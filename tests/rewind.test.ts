@@ -12,7 +12,7 @@ function playTo(story: Story, picks: string[]) {
   return state;
 }
 
-for (const [story, picks] of [[theStain, ['ask-teacher', 'offer-help']], [theJoke, ['step-in', 'offer-support']]] as const) {
+for (const [story, picks] of [[theJoke, ['step-in', 'offer-support']]] as const) {
   test(`${story.title}: "Try another choice" returns to the last decision as a valid save`, () => {
     const end = playTo(story, [...picks]);
     assert.equal(end.mode, 'end');
@@ -60,22 +60,19 @@ test('Nagar: all 9 paths reach evidence, reflection and the end; every choice ha
   for (const scene of Object.values(theLongJourney.scenes)) for (const choice of scene.choices ?? []) assert.ok(choice.consequence, choice.id);
 });
 
-test('The Stain as Aarav: his view first, then Aara’s; all 9 paths end well and rewind works', async () => {
+test('The Stain: each character plays only their own side; all paths end well and rewind works', async () => {
   const { storyForCompanion, advanceStory } = await import('../lib/story/engine');
-  const aarav = storyForCompanion(theStain, 'aarav');
-  assert.equal(initialStoryState(aarav).sceneId, 'v-opening');
-  assert.equal(initialStoryState(storyForCompanion(theStain, 'aara')).sceneId, 'opening');
-  for (const first of ['v-make-joke', 'v-ignore', 'v-offer-help']) for (const second of ['v-ask-friend', 'v-leave-quietly', 'v-ask-teacher']) {
-    let state = initialStoryState(aarav);
-    const views: string[] = [];
-    for (let i = 0; i < 80 && state.mode !== 'end'; i++) {
-      const view = aarav.scenes[state.sceneId].view; if (view && views.at(-1) !== view) views.push(view);
-      state = state.mode === 'choices' ? selectChoice(aarav, state, state.sceneId === 'v-opening' ? first : second) : advanceStory(aarav, state);
+  for (const [companion, start, picks] of [['aara', 'opening', ['ask-friend', 'leave-quietly', 'ask-teacher']], ['aarav', 'aarav-opening', ['make-joke', 'ignore', 'offer-help']]] as const) {
+    const story = storyForCompanion(theStain, companion);
+    assert.equal(initialStoryState(story).sceneId, start);
+    for (const pick of picks) {
+      const end = playTo(story, [pick]);
+      assert.equal(end.mode, 'end', `${companion}/${pick}`);
+      assert.deepEqual(end.choiceIds, [pick]);
+      const back = rewindToLastChoice(story, end)!;
+      assert.equal(back.sceneId, start);
+      assert.deepEqual(restoreStoryState(story, back), back);
+      assert.equal(rewindToLastChoice(story, back), null);
     }
-    assert.equal(state.mode, 'end', `${first}/${second}`);
-    assert.deepEqual(views.slice(0, 2), ['aarav', 'aara']);
-    const back = rewindToLastChoice(aarav, state)!;
-    assert.equal(back.sceneId, 'v-aara');
-    assert.deepEqual(restoreStoryState(aarav, back), back);
   }
 });
